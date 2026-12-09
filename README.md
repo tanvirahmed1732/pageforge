@@ -61,12 +61,16 @@ No install and no account are needed. Your files are saved automatically in your
 - Version history with named versions and restore
 - Autosave in the browser; save and open `.pageforge` files to share
 
+## Use it with Claude (MCP)
+
+PageForge includes an MCP server, so Claude Code or Claude Desktop can build and edit designs for you: live in your open tab, or directly in `.pageforge` files. Setup takes two minutes. See [mcp/README.md](mcp/README.md).
+
 ## Not built yet
 
 These are honest gaps compared with Figma:
 - Real-time multiplayer editing (the app has no server; files are shared by sending them)
 - Mixed styles inside one text layer (each text layer has one style)
-- Plugins and widgets, AI features, and Dev Mode's Code Connect
+- Plugins and widgets, built-in AI features (Claude can edit designs through the MCP server instead), and Dev Mode's Code Connect
 - Importing `.fig` or Sketch files
 - Outline stroke, and true vector networks (paths are used instead)
 - Conditional logic in prototypes
