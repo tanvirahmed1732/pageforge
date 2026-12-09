@@ -1,0 +1,34 @@
+{
+  "name": "pageforge",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "PageForge: a browser-based design tool for building website pages, with HTML/CSS export.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "preview": "vite preview",
+    "deploy": "npm run build && gh-pages -d dist"
+  },
+  "dependencies": {
+    "html-to-image": "^1.11.13",
+    "idb-keyval": "^6.3.0",
+    "immer": "^11.2.14",
+    "jspdf": "^4.2.1",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.89.0",
+    "paper": "^0.17.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "gh-pages": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
