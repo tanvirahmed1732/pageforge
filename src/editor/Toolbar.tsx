@@ -9,6 +9,7 @@ import { setZoom, zoomToFit, zoomToSelection, zoomIn, zoomOut, placeImages } fro
 import { saveState } from '../store/persistence';
 import { MainMenu } from './MainMenu';
 import { finishPen } from './interactions';
+import { BridgeButton } from '../agent/BridgeButton';
 
 interface ToolDef {
   tool: Tool;
@@ -175,6 +176,7 @@ export function Toolbar() {
         <span className={`save-dot ${status}`} title={status === 'saved' ? 'Saved in this browser' : 'Saving…'} />
       </div>
       <div className="toolbar-right">
+        <BridgeButton dark />
         <button className={`icon-btn${rightTab === 'code' ? ' active' : ''}`} title="Code / inspect (Shift+D)" onClick={() => set({ rightTab: rightTab === 'code' ? 'design' : 'code' })}>
           <Code2 size={16} />
         </button>
