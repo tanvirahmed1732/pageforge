@@ -3,6 +3,7 @@ import { Plus, Upload, Trash2, Copy, Monitor, Smartphone, LayoutTemplate, MoreHo
 import { listFiles, deleteFile, loadFile, saveFile, renameFile, type FileMeta } from './store/persistence';
 import { newFileAndOpen, importDocFromFile, pickFile, FILE_EXT, type Template } from './editor/fileio';
 import { uid } from './doc/model';
+import { BridgeButton } from './agent/BridgeButton';
 
 function ago(t: number) {
   const s = Math.round((Date.now() - t) / 1000);
@@ -61,6 +62,7 @@ export function Home() {
           <span>PageForge</span>
         </div>
         <div className="row" style={{ gap: 8 }}>
+          <BridgeButton />
           <button className="btn" onClick={importFile}>
             <Upload size={14} /> Open .pageforge file
           </button>
