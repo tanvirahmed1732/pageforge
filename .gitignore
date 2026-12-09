@@ -3,3 +3,6 @@ dist
 .DS_Store
 *.log
 .playwright-mcp
+*.tsbuildinfo
+# the bundled MCP server is committed so teammates need no build step
+!mcp/dist/
