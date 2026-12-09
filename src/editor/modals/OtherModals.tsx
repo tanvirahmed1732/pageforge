@@ -116,7 +116,7 @@ export function HistoryModal() {
 const SHORTCUT_GROUPS: [string, [string, string][]][] = [
   ['Tools', [['Move', 'V'], ['Scale', 'K'], ['Frame', 'F / A'], ['Section', 'Shift+S'], ['Slice', 'S'], ['Rectangle', 'R'], ['Ellipse', 'O'], ['Line', 'L'], ['Arrow', 'Shift+L'], ['Pen', 'P'], ['Pencil', 'Shift+P'], ['Text', 'T'], ['Hand', 'H / hold Space'], ['Comment', 'C'], ['Place image', 'Ctrl+Shift+K']]],
   ['Selection', [['Select all', 'Ctrl+A'], ['Deep select', 'Ctrl+click'], ['Select children', 'Enter'], ['Select parent', 'Shift+Enter'], ['Next / previous sibling', 'Tab / Shift+Tab'], ['Measure distance', 'hold Alt'], ['Duplicate while dragging', 'Alt+drag'], ['Keep parent while dragging', 'Ctrl+drag'], ['Resize from centre', 'Alt+drag handle'], ['Keep proportions', 'Shift+drag handle'], ['Ignore constraints', 'Ctrl+drag handle']]],
-  ['Canvas', [['Zoom in / out', 'Ctrl + / Ctrl -'], ['Zoom to fit', 'Shift+1'], ['Zoom to selection', 'Shift+2'], ['Zoom to 100%', 'Shift+0'], ['Pan', 'Space+drag, middle mouse, scroll'], ['Rulers', 'Shift+R'], ['Layout grids', 'Ctrl+Shift+4'], ['Outline mode', 'Ctrl+Y'], ['Hide UI', 'Ctrl+\\'], ['Present', 'Ctrl+Alt+Enter']]],
+  ['Canvas', [['Zoom in / out', 'Ctrl + / Ctrl -'], ['Zoom to fit', 'Shift+1'], ['Zoom to selection', 'Shift+2'], ['Zoom to 100%', 'Shift+0'], ['Pan', 'Space+drag, middle mouse, scroll'], ['Rulers', 'Shift+R'], ['Layout grids', 'Ctrl+Shift+4'], ['Outline mode', 'Ctrl+Shift+Y'], ['Hide UI', 'Ctrl+\\'], ['Present', 'Ctrl+Alt+Enter']]],
   ['Text', [['Edit text', 'Enter or double-click'], ['Finish editing', 'Esc'], ['Bold', 'Ctrl+B'], ['Italic', 'Ctrl+I'], ['Underline', 'Ctrl+U'], ['Font size up / down', 'Ctrl+Shift+> / <']]],
 ];
 
