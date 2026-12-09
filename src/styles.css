@@ -457,3 +457,16 @@ kbd { background: var(--bg2); border-radius: 4px; padding: 1px 6px; font-family:
 .file-meta { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; }
 .file-menu { position: absolute; right: 8px; bottom: 50px; }
 .error-banner { background: #fde8e4; color: #a12a12; padding: 10px 14px; border-radius: 8px; cursor: pointer; }
+
+/* ---------- Claude bridge ---------- */
+.bridge-btn { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-weight: 600; position: relative; }
+.bridge-btn.dark { background: none; border-color: transparent; color: #fff; }
+.bridge-btn.dark:hover { background: #3e3e3e; }
+.bridge-dot { width: 7px; height: 7px; border-radius: 50%; background: #9a9a9a; display: inline-block; }
+.connected .bridge-dot { background: #3ecf8e; }
+.connecting .bridge-dot { background: #f5a623; }
+.error .bridge-dot { background: var(--red); }
+.bridge-help { line-height: 1.55; margin: 0 0 12px; font-size: 12px; }
+.bridge-status { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 6px; background: var(--bg2); margin-bottom: 12px; font-weight: 600; }
+.bridge-code { font-size: 16px; letter-spacing: 0.15em; text-transform: uppercase; height: 36px; font-family: ui-monospace, Consolas, monospace; }
+details { margin-top: 8px; }
