@@ -50,7 +50,7 @@ export const commands: Record<string, Command> = {
 
   // edit
   undo: { label: 'Undo', shortcut: 'Ctrl+Z', run: undo, enabled: () => get().past.length > 0 },
-  redo: { label: 'Redo', shortcut: 'Ctrl+Shift+Z', run: redo, enabled: () => get().future.length > 0 },
+  redo: { label: 'Redo', shortcut: 'Ctrl+Shift+Z / Ctrl+Y', run: redo, enabled: () => get().future.length > 0 },
   copy: { label: 'Copy', shortcut: 'Ctrl+C', run: () => A.copySelection(), enabled: hasSel },
   cut: { label: 'Cut', shortcut: 'Ctrl+X', run: A.cutSelection, enabled: hasSel },
   paste: { label: 'Paste', shortcut: 'Ctrl+V', run: () => pasteFromClipboard(false) },
@@ -86,7 +86,7 @@ export const commands: Record<string, Command> = {
   // view
   rulers: { label: 'Rulers', shortcut: 'Shift+R', run: toggle('showRulers'), checked: () => get().showRulers },
   layoutGrids: { label: 'Layout grids', shortcut: 'Ctrl+Shift+4', run: toggle('showLayoutGrids'), checked: () => get().showLayoutGrids },
-  outlines: { label: 'Outline mode', shortcut: 'Ctrl+Y', run: toggle('showOutlines'), checked: () => get().showOutlines },
+  outlines: { label: 'Outline mode', shortcut: 'Ctrl+Shift+Y', run: toggle('showOutlines'), checked: () => get().showOutlines },
   pixelGrid: { label: 'Pixel grid', shortcut: "Ctrl+'", run: toggle('showPixelGrid'), checked: () => get().showPixelGrid },
   snapPixel: { label: 'Snap to pixel grid', shortcut: "Ctrl+Shift+'", run: toggle('snapToPixel'), checked: () => get().snapToPixel },
   comments: { label: 'Show comments', shortcut: 'Shift+C', run: toggle('showComments'), checked: () => get().showComments },
