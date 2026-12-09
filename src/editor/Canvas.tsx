@@ -83,6 +83,7 @@ export function Canvas() {
   const tool = useStore((s) => s.tool);
   const showRulers = useStore((s) => s.showRulers);
   const showPixelGrid = useStore((s) => s.showPixelGrid);
+  const showOutlines = useStore((s) => s.showOutlines);
   const cursor = useUI((s) => s.cursor);
   const spaceDown = useUI((s) => s.spaceDown);
   const ctx = useMemo<RenderContext>(() => ({ mode: 'editor', modes: {}, props: {}, rot: 0 }), []);
@@ -177,6 +178,11 @@ export function Canvas() {
       ) : null}
       <Overlay />
       {showRulers ? <Rulers /> : null}
+      {showOutlines ? (
+        <button className="outline-badge" title="Turn off outline mode (Ctrl+Shift+Y)" onPointerDown={(e) => e.stopPropagation()} onClick={() => set({ showOutlines: false })}>
+          Outline mode is on · click to show the full design
+        </button>
+      ) : null}
     </div>
   );
 }
