@@ -322,10 +322,12 @@ a { color: inherit; }
 button { font: inherit; border: 0; background: none; padding: 0; cursor: pointer; }`;
 
 function fontLinks(ctx: Ctx) {
-  return [...ctx.fonts.entries()].map(([family, set]) => {
+  return [...ctx.fonts.entries()].flatMap(([family, set]) => {
     const variants = [...set].sort().join(';');
+    const fam = encodeURIComponent(family).replace(/%20/g, '+');
     void googleFontUrl;
-    return `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(family).replace(/%20/g, '+')}:ital,wght@${variants}&display=swap">`;
+    // the plain family link always loads, even if a requested weight doesn't exist for this font
+    return [`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${fam}&display=swap">`, `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${fam}:ital,wght@${variants}&display=swap">`];
   });
 }
 
