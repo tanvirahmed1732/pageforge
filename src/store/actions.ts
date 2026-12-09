@@ -990,7 +990,7 @@ export function createInstance(componentId: string, at: { x: number; y: number }
   if (!comp) return;
   const pid = parentId ?? frameAt(s.doc, s.pageId, at.x, at.y);
   const o = containerOrigin(s.doc, pid);
-  const inst = createNode('INSTANCE', { componentId, x: Math.round(at.x - o.x - comp.width / 2), y: Math.round(at.y - o.y - comp.height / 2), width: comp.width, height: comp.height });
+  const inst = createNode('INSTANCE', { componentId, x: Math.round(at.x - o.x - comp.width / 2), y: Math.round(at.y - o.y - comp.height / 2), width: comp.width, height: comp.height, sizingH: comp.sizingH === 'FILL' ? 'FIXED' : comp.sizingH, sizingV: comp.sizingV === 'FILL' ? 'FIXED' : comp.sizingV });
   update((d) => {
     d.nodes[inst.id] = inst;
     insertChild(d, pid, inst.id);
