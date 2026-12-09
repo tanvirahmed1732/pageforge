@@ -18,6 +18,15 @@ interface Settings {
 
 const KEY = 'pf:bridge';
 
+export const UNREACHABLE = "Can't reach the PageForge MCP server on this computer. Start (or restart) Claude Code or Claude Desktop with PageForge set up; this tab keeps retrying and connects as soon as it's running.";
+
+/** Pairing codes are 6 letters/digits, shown as ABC-123. */
+export function normalizeCode(input: string): string | null {
+  const raw = input.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!/^[A-HJ-NP-Z2-9]{6}$/.test(raw)) return null;
+  return `${raw.slice(0, 3)}-${raw.slice(3)}`;
+}
+
 export const bridgeState = {
   status: 'off' as BridgeStatus,
   message: '',
@@ -103,11 +112,13 @@ function open() {
       }
     }
   };
+  let opened = false;
+  socket.addEventListener('open', () => (opened = true));
   socket.onclose = () => {
     if (ws !== socket) return;
     ws = null;
     if (loadSettings().enabled) {
-      if (bridgeState.status !== 'error') emit('connecting', 'Waiting for the PageForge MCP server…');
+      if (bridgeState.status !== 'error' || !opened) emit('connecting', UNREACHABLE);
       retry = setTimeout(open, 3000);
     }
   };
