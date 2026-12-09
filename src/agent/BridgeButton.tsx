@@ -1,22 +1,24 @@
 import { useState, useSyncExternalStore } from 'react';
 import { Plug } from 'lucide-react';
-import { bridgeState, connectBridge, disconnectBridge, loadSettings, type BridgeStatus } from './bridge';
+import { bridgeState, connectBridge, disconnectBridge, loadSettings, normalizeCode, type BridgeStatus } from './bridge';
 import { Modal } from '../editor/modals/Modal';
 
 function useBridgeStatus(): { status: BridgeStatus; message: string } {
-  const status = useSyncExternalStore(
+  // snapshot both fields so a new message re-renders even when the status is unchanged
+  const snap = useSyncExternalStore(
     (cb) => {
       bridgeState.listeners.add(cb);
       return () => bridgeState.listeners.delete(cb);
     },
-    () => bridgeState.status,
+    () => `${bridgeState.status}\n${bridgeState.message}`,
   );
-  return { status, message: bridgeState.message };
+  const [status, message] = snap.split('\n') as [BridgeStatus, string];
+  return { status, message };
 }
 
 const LABEL: Record<BridgeStatus, string> = {
-  off: 'Connect to Claude',
-  connecting: 'Connecting to Claude…',
+  off: 'Not connected',
+  connecting: 'Waiting for the PageForge MCP server…',
   connected: 'Connected to Claude',
   error: 'Claude connection error',
 };
@@ -41,6 +43,17 @@ function BridgeDialog({ onClose }: { onClose: () => void }) {
   const saved = loadSettings();
   const [code, setCode] = useState(saved.code);
   const [port, setPort] = useState(String(saved.port));
+  const [codeError, setCodeError] = useState('');
+  const submit = () => {
+    const c = normalizeCode(code);
+    if (!c) {
+      setCodeError('That is not a pairing code. Codes are 6 letters and numbers, like K7Q-2MX. Ask Claude "what is my PageForge pairing code?" to get yours.');
+      return;
+    }
+    setCodeError('');
+    setCode(c);
+    connectBridge(Number(port) || 7337, c);
+  };
   return (
     <Modal title="Connect to Claude" onClose={onClose} width={460}>
       <p className="bridge-help">
@@ -48,19 +61,24 @@ function BridgeDialog({ onClose }: { onClose: () => void }) {
       </p>
       <div className={`bridge-status ${status}`}>
         <span className="bridge-dot" /> {LABEL[status]}
-        {message ? <span className="muted"> · {message}</span> : null}
       </div>
+      {message && status !== 'connected' ? <div className={status === 'error' ? 'bridge-error' : 'bridge-note'}>{message}</div> : null}
       <div className="field-label">Pairing code</div>
       <input
         className="text-field bridge-code"
         placeholder="e.g. K7Q-2MX"
         value={code}
-        onChange={(e) => setCode(e.target.value.toUpperCase())}
+        maxLength={12}
+        onChange={(e) => {
+          setCode(e.target.value.toUpperCase());
+          setCodeError('');
+        }}
         onKeyDown={(e) => {
           e.stopPropagation();
-          if (e.key === 'Enter' && code.trim()) connectBridge(Number(port) || 7337, code);
+          if (e.key === 'Enter' && code.trim()) submit();
         }}
       />
+      {codeError ? <div className="bridge-error">{codeError}</div> : null}
       <p className="muted small">Ask Claude to run the pageforge_status tool and it will tell you the code. The code is also saved in .pageforge/bridge.json in your user folder.</p>
       <details>
         <summary className="muted small">Advanced</summary>
@@ -73,7 +91,7 @@ function BridgeDialog({ onClose }: { onClose: () => void }) {
             Disconnect
           </button>
         ) : null}
-        <button className="btn primary" disabled={!code.trim()} onClick={() => connectBridge(Number(port) || 7337, code)}>
+        <button className="btn primary" disabled={!code.trim()} onClick={submit}>
           {status === 'connected' ? 'Reconnect' : 'Connect'}
         </button>
       </div>
