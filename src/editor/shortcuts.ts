@@ -31,7 +31,9 @@ function onKeyDown(e: KeyboardEvent) {
   if (isEditable(e.target)) return;
   if (s.present || s.modal) return;
   const mod = e.ctrlKey || e.metaKey;
-  const letter = e.code.startsWith('Key') ? e.code.slice(3).toLowerCase() : e.code.startsWith('Digit') ? e.code.slice(5) : e.key;
+  // Use the letter printed on the key (works on QWERTZ/AZERTY); fall back to the physical key
+  // when the layout produces a non-Latin character or Alt changes it (macOS Option, Bangla layouts).
+  const letter = /^[a-z]$/i.test(e.key) ? e.key.toLowerCase() : e.code.startsWith('Key') ? e.code.slice(3).toLowerCase() : e.code.startsWith('Digit') ? e.code.slice(5) : e.key;
 
   if (e.code === 'Space' && !mod) {
     if (!ui().spaceDown) setUI({ spaceDown: true });
@@ -102,7 +104,8 @@ function onKeyDown(e: KeyboardEvent) {
         return run('openFile');
       case 'y':
         handled();
-        return run('outlines');
+        // Ctrl+Y is redo on Windows; outline mode lives on Ctrl+Shift+Y
+        return shift ? run('outlines') : redo();
       case 'h':
         if (shift) {
           handled();
