@@ -7,7 +7,7 @@ export const GOOGLE_FONTS = [
   'Figtree', 'Sora', 'Space Grotesk', 'Lexend', 'Mulish', 'Karla', 'Barlow', 'Josefin Sans', 'Quicksand',
   'Ubuntu', 'Fira Sans', 'IBM Plex Sans', 'Noto Sans', 'PT Sans', 'Oswald', 'Archivo', 'Hind', 'Cabin',
   'Kanit', 'Heebo', 'Assistant', 'Red Hat Display', 'Be Vietnam Pro', 'Albert Sans', 'Onest', 'Geist',
-  'Playfair Display', 'Merriweather', 'Lora', 'PT Serif', 'Libre Baskerville', 'Crimson Text', 'EB Garamond',
+  'Instrument Serif', 'Instrument Sans', 'Playfair Display', 'Merriweather', 'Lora', 'PT Serif', 'Libre Baskerville', 'Crimson Text', 'EB Garamond',
   'Cormorant Garamond', 'DM Serif Display', 'Fraunces', 'Noto Serif', 'Source Serif 4', 'Bitter', 'Roboto Slab',
   'Zilla Slab', 'Abril Fatface', 'Bebas Neue', 'Anton', 'Archivo Black', 'Righteous', 'Lobster', 'Pacifico',
   'Dancing Script', 'Caveat', 'Satisfy', 'Great Vibes', 'Permanent Marker', 'Shadows Into Light', 'Indie Flower',
@@ -20,8 +20,10 @@ export const SYSTEM_FONTS = ['Arial', 'Helvetica', 'Georgia', 'Times New Roman',
 const loaded = new Set<string>();
 const localFamilies = new Set<string>();
 
+/** Any family that is not a system or locally installed font is fetched from Google Fonts. */
 export function isGoogleFont(family: string) {
-  return GOOGLE_FONTS.includes(family);
+  if (!family || SYSTEM_FONTS.includes(family) || localFamilies.has(family) || /^(serif|sans-serif|monospace|cursive)$/i.test(family)) return false;
+  return true;
 }
 
 export function googleFontUrl(family: string, weight: number, italic: boolean) {
@@ -30,6 +32,16 @@ export function googleFontUrl(family: string, weight: number, italic: boolean) {
 
 export function ensureFont(family: string, weight = 400, italic = false) {
   if (!isGoogleFont(family) || localFamilies.has(family)) return;
+  // the plain family request always succeeds, even for single-weight fonts
+  if (!loaded.has(family)) {
+    loaded.add(family);
+    const base = document.createElement('link');
+    base.rel = 'stylesheet';
+    base.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family).replace(/%20/g, '+')}&display=swap`;
+    base.crossOrigin = 'anonymous';
+    document.head.appendChild(base);
+  }
+  if (weight === 400 && !italic) return;
   const key = `${family}|${weight}|${italic}`;
   if (loaded.has(key)) return;
   loaded.add(key);
