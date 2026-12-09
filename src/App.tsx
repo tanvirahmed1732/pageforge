@@ -3,6 +3,7 @@ import { Home } from './Home';
 import { Editor } from './editor/Editor';
 import { loadFile, flushSave, setThumb } from './store/persistence';
 import { loadDocument, get } from './store/store';
+import { initBridge } from './agent/bridge';
 
 function parseHash() {
   const m = /^#\/file\/([\w-]+)/.exec(location.hash);
@@ -24,6 +25,8 @@ export function App() {
   const [fileId, setFileId] = useState<string | null>(parseHash());
   const [loaded, setLoaded] = useState<string | null>(null);
   const [missing, setMissing] = useState(false);
+
+  useEffect(() => initBridge(), []);
 
   useEffect(() => {
     const onHash = async () => {
